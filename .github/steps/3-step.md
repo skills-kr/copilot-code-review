@@ -1,58 +1,58 @@
-## Step 3: Customize Your Review
+## Step 3: 리뷰 커스터마이징하기
 
-The school's coding standards are crucial for maintaining the activities website. You've noticed that teachers are using different visual styles and coding patterns. With such diverse programming backgrounds and priorities among your teacher-collaborators, let's customize Copilot's review behavior to align with the school's educational programming standards.
+학교의 코딩 표준은 활동 웹사이트를 유지하는 데 매우 중요합니다. 교사들이 서로 다른 시각적 스타일과 코딩 패턴을 사용하고 있다는 것을 발견했습니다. 교사-협업자들 사이의 다양한 프로그래밍 배경과 우선순위를 고려하여, 학교의 교육 프로그래밍 표준에 맞게 Copilot의 리뷰 동작을 커스터마이징합시다.
 
-### 📖 Theory: Repository Custom Instructions
+### 📖 이론: 저장소 커스텀 지침
 
-Repository custom instructions allow you to provide Copilot with context about your project standards and preferences. By creating instruction files, you can ensure Copilot's suggestions consistently follow your team's conventions and focus on your specific requirements. You can even have copilot analyze your project and [generate instructions](https://code.visualstudio.com/docs/copilot/customization/custom-instructions#_generate-an-instructions-file-for-your-workspace) for you!
+저장소 커스텀 지침을 통해 Copilot에 프로젝트 표준과 선호사항에 대한 컨텍스트를 제공할 수 있습니다. 지침 파일을 생성하면 Copilot의 제안이 팀의 규칙을 일관되게 따르고 구체적인 요구사항에 집중하도록 할 수 있습니다. Copilot이 프로젝트를 분석하고 [지침을 생성](https://code.visualstudio.com/docs/copilot/customization/custom-instructions#_generate-an-instructions-file-for-your-workspace)하도록 할 수도 있습니다!
 
-**Types of Instructions:**
+**지침 유형:**
 
-- **Repository-wide instructions**: Applies to all code in the repository. Ex: `.github/copilot-instructions.md`
-- **Path-specific instructions**: Applies to specific files to create focused criteria for different parts of your codebase. Ex: `.github/instructions/NAME.instructions.md`.
+- **저장소 전체 지침**: 저장소의 모든 코드에 적용. 예: `.github/copilot-instructions.md`
+- **경로별 지침**: 특정 파일에 적용하여 코드베이스의 다른 부분에 대한 집중 기준 생성. 예: `.github/instructions/NAME.instructions.md`
 
-Instructions are written in natural language with Markdown format and typically include:
+지침은 자연어와 Markdown 형식으로 작성되며 일반적으로 다음을 포함합니다:
 
-- Security requirements and checklists
-- Code standards and conventions
-- Performance optimization priorities
-- Team-specific preferences and style guides
-- Language-specific review criteria
+- 보안 요구사항 및 체크리스트
+- 코드 표준 및 규칙
+- 성능 최적화 우선순위
+- 팀별 선호사항 및 스타일 가이드
+- 언어별 리뷰 기준
 
-Path-specific instruction files include [YAML front matter](https://docs.github.com/en/contributing/writing-for-github-docs/using-yaml-frontmatter) with file [glob patterns](https://code.visualstudio.com/docs/editor/glob-patterns) to target specific files and directories. Examples:
+경로별 지침 파일은 특정 파일과 디렉토리를 대상으로 하는 파일 [glob 패턴](https://code.visualstudio.com/docs/editor/glob-patterns)이 포함된 [YAML front matter](https://docs.github.com/en/contributing/writing-for-github-docs/using-yaml-frontmatter)를 포함합니다. 예:
 
 ```yaml
 ---
 applyTo: "tests/**/**,docs/*.md"
 ---
-# Testing Guidelines ...
+# 테스트 가이드라인 ...
 ```
 
 ```yaml
 ---
 applyTo: "docs/*.md,README.md"
 ---
-# Documentation Guidelines ...
+# 문서 가이드라인 ...
 ```
 
 > [!TIP]
-> Repository [custom instructions](https://docs.github.com/en/copilot/how-tos/custom-instructions/adding-repository-custom-instructions-for-github-copilot) work for both local VS Code code reviews and pull request code reviews, ensuring consistency across your development workflow.
+> 저장소 [커스텀 지침](https://docs.github.com/en/copilot/how-tos/custom-instructions/adding-repository-custom-instructions-for-github-copilot)은 로컬 VS Code 코드 리뷰와 Pull Request 코드 리뷰 모두에서 작동하여 개발 워크플로우 전반에 걸쳐 일관성을 보장합니다.
 
-### ⌨️ Activity: Add general instructions
+### ⌨️ 활동: 일반 지침 추가하기
 
-Let's customize Copilot's review considerations by adding custom instructions.
+커스텀 지침을 추가하여 Copilot의 리뷰 고려사항을 커스터마이징합시다.
 
-1. In VS Code, ensure you are still on the `add-announcement-banner` branch.
+1. VS Code에서 아직 `add-announcement-banner` 브랜치에 있는지 확인합니다.
 
-1. Create a file for general repository guidelines.
+1. 일반 저장소 가이드라인 파일을 생성합니다.
 
-   File location and name:
+   파일 위치 및 이름:
 
    ```txt
    .github/copilot-instructions.md
    ```
 
-   Content:
+   내용:
 
    ```markdown
    ## Security
@@ -70,21 +70,21 @@ Let's customize Copilot's review considerations by adding custom instructions.
    - Prefer explicit error handling over silent failures.
    ```
 
-### ⌨️ Activity: Add focused instructions
+### ⌨️ 활동: 집중 지침 추가하기
 
-Let's create specific Copilot's review considerations for the frontend and backend.
+프론트엔드와 백엔드에 대한 구체적인 Copilot 리뷰 고려사항을 만들어 봅시다.
 
-1. Create a file for the frontend-specific guidelines.
+1. 프론트엔드 전용 가이드라인 파일을 생성합니다.
 
-   > ❗️ **Important**: Make sure to put file-specific instructions in the `.github/instructions/` folder, not the `.github/` folder.
+   > ❗️ **중요**: 파일별 지침은 `.github/` 폴더가 아닌 `.github/instructions/` 폴더에 넣어야 합니다.
 
-   File location and name:
+   파일 위치 및 이름:
 
    ```txt
    .github/instructions/frontend.instructions.md
    ```
 
-   Content:
+   내용:
 
    ```markdown
    ---
@@ -98,15 +98,15 @@ Let's create specific Copilot's review considerations for the frontend and backe
    - Validate HTML structure and semantic elements
    ```
 
-1. Create a file for the backend-specific guidelines.
+1. 백엔드 전용 가이드라인 파일을 생성합니다.
 
-   File location and name:
+   파일 위치 및 이름:
 
    ```txt
    .github/instructions/backend.instructions.md
    ```
 
-   Content:
+   내용:
 
    ```markdown
    ---
@@ -122,32 +122,34 @@ Let's create specific Copilot's review considerations for the frontend and backe
    - Verify changes in the backend are reflected in the frontend (`src/static/**`). If possible breaking changes are found, mention them to the developer.
    ```
 
-1. Commit and push the instruction files.
+1. 지침 파일을 커밋하고 푸시합니다.
 
 > [!TIP]
-> VS Code has a built-in commands to help manage instructions. Try opening the command pallette and searching for `instructions`.
+> VS Code에는 지침을 관리하는 내장 명령이 있습니다. 명령 팔레트를 열고 `instructions`를 검색해 보세요.
 
-### ⌨️ Activity: Request another review
+### ⌨️ 활동: 다시 리뷰 요청하기
 
-With our new instructions defined, Copilot now has a better idea of what is important for our project. Let's ask for another review.
+새 지침이 정의되었으니, Copilot은 이제 프로젝트에서 중요한 것이 무엇인지 더 잘 알게 되었습니다. 다시 리뷰를 요청합시다.
 
-1. In VS Code, Ensure the instructions are indeed committed and push to the repository.
+1. VS Code에서 지침이 커밋되고 저장소에 푸시되었는지 확인합니다.
 
-1. In the web browser, return to the recently created pull request.
+1. 웹 브라우저에서 최근 생성한 Pull Request로 돌아갑니다.
 
-1. In the top right, find the **Reviewers** menu and **Re-request review** button next to **Copilot**. Click it and wait a moment for Copilot to add comments on the pull request.
+1. 오른쪽 상단에서 **Reviewers** 메뉴와 **Copilot** 옆의 **리뷰 재요청** 버튼을 찾습니다. 클릭하고 Copilot이 Pull Request에 코멘트를 추가할 때까지 잠시 기다립니다.
 
-   <img width="300" alt="screenshot of re-review button" src="https://github.com/user-attachments/assets/c45aa8de-278d-46e7-bfe2-2dc6b574e11e"/>
+   <img width="300" alt="리뷰 재요청 버튼 스크린샷" src="https://github.com/user-attachments/assets/c45aa8de-278d-46e7-bfe2-2dc6b574e11e"/>
 
-   > 🪧 **Note:** If you are too quick after pushing new commits, you may have to wait a moment for the button to appear, or refresh the page.
+   > 🪧 **참고:** 새 커밋을 푸시한 직후에는 버튼이 나타나기까지 잠시 기다리거나 페이지를 새로고침해야 할 수 있습니다.
 
-1. Observe that Copilot's feedback now differs from the previous review.
+1. Copilot의 피드백이 이전 리뷰와 다른 것을 확인합니다.
 
-1. With the review requested, wait a moment for Mona to check your work, provide feedback, and share the next lesson.
+1. 리뷰가 요청되면 Mona가 작업을 확인하고, 피드백을 제공하며, 다음 레슨을 안내합니다.
 
 <details>
-<summary>Having trouble? 🤷</summary><br/>
+<summary>문제가 있나요? 🤷</summary><br/>
 
-- If you forgot to add a custom instruction (or made a typo), try fixing the mistake and asking Copilot for another review. This will inform Mona to check your work again.
+- 지침 파일이 올바른 디렉토리에 있는지 다시 확인하세요.
+- 커밋되지 않은 변경사항이 있으면 커밋하고 푸시하세요.
+- 리뷰 재요청 버튼이 보이지 않으면 Pull Request 페이지를 새로고침해 보세요.
 
 </details>

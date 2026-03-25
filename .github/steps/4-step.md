@@ -1,91 +1,91 @@
-## Step 4: Automate Reviews
+## Step 4: 리뷰 자동화하기
 
-The tailored reviews seem to be working great, however there's a problem. They aren't technically required. Manually requesting Copilot reviews clearly isn't sustainable when you have multiple teachers contributing to the activities website. You want every pull request to automatically receive Copilot's feedback, especially since there are varying levels of programming experience among your collaborators. Let's set up repository rulesets to require Copilot reviews on all changes.
+맞춤형 리뷰가 잘 작동하는 것 같지만, 문제가 있습니다. 기술적으로 필수는 아닙니다. 여러 교사가 활동 웹사이트에 기여할 때 수동으로 Copilot 리뷰를 요청하는 것은 분명 지속 가능하지 않습니다. 모든 Pull Request가 자동으로 Copilot의 피드백을 받기를 원합니다. 특히 협업자들 사이의 프로그래밍 경험 수준이 다양하기 때문입니다. 모든 변경사항에 Copilot 리뷰를 필수로 하는 저장소 규칙 세트를 설정합시다.
 
-### 📖 Theory: Repository Rulesets for Automated Reviews
+### 📖 이론: 자동 리뷰를 위한 저장소 규칙 세트
 
-Repository rulesets allow you to enforce automatic code reviews on all pull requests, ensuring consistent quality checks without relying on developers to manually request reviews or remember to follow documentation.
+저장소 규칙 세트를 사용하면 모든 Pull Request에 자동 코드 리뷰를 강제하여, 개발자가 수동으로 리뷰를 요청하거나 문서를 따르는 것을 기억할 필요 없이 일관된 품질 검사를 보장할 수 있습니다.
 
-Each code review consumes one [Premium Request Unit (PRU)](https://docs.github.com/en/copilot/concepts/billing/copilot-requests) from the author of the pull request.
+각 코드 리뷰는 Pull Request 작성자의 [Premium Request Unit (PRU)](https://docs.github.com/en/copilot/concepts/billing/copilot-requests)을 하나 소모합니다.
 
-**Enforcement Options:**
+**적용 옵션:**
 
-- **Repository-level**: All new pull requests in the specific repository
-- **Branch-specific**: Target specific branches by filters and name patterns
-- **Organization-level**: Apply rule sets across multiple repositories
+- **저장소 수준**: 특정 저장소의 모든 새 Pull Request
+- **브랜치별**: 필터와 이름 패턴으로 특정 브랜치 대상
+- **조직 수준**: 여러 저장소에 걸쳐 규칙 세트 적용
 
-**Key Benefits:**
+**주요 이점:**
 
-- Consistent code quality across all contributions
-- Automatic enforcement without manual intervention
-- Configurable based on branch protection needs
-- Integration with existing GitHub workflow permissions
+- 모든 기여에 걸친 일관된 코드 품질
+- 수동 개입 없이 자동 적용
+- 브랜치 보호 요구사항에 따라 설정 가능
+- 기존 GitHub 워크플로우 권한과 통합
 
-For more information, see the [repository rulesets documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets).
+자세한 내용은 [저장소 규칙 세트 문서](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)를 참고하세요.
 
-### ⌨️ Activity: Create a repository ruleset
+### ⌨️ 활동: 저장소 규칙 세트 만들기
 
-1. In the top navigation, select the **Settings** tab.
+1. 상단 탐색에서 **Settings** 탭을 선택합니다.
 
-1. In the left navigation, expand **Rules** and select **Rulesets**.
+1. 왼쪽 탐색에서 **Rules**를 펼치고 **Rulesets**를 선택합니다.
 
-1. Click the **New ruleset** button and select the **New branch ruleset** option.
+1. **New ruleset** 버튼을 클릭하고 **New branch ruleset** 옵션을 선택합니다.
 
-1. Set the ruleset name and status:
+1. 규칙 세트 이름과 상태를 설정합니다:
 
    - **Ruleset Name**: `Require Copilot Reviews`
    - **Enforcement Status**: `Active`
 
-1. Under **Target branches**, add protections for the `main` branch.
+1. **Target branches**에서 `main` 브랜치에 대한 보호를 추가합니다.
 
-   1. Click **Add target** and **Include default branch**.
-   1. Click **Add target** and **Include by pattern**.
-   1. Enter `main` and click the **Add inclusion pattern** button.
+   1. **Add target**을 클릭하고 **Include default branch**를 선택합니다.
+   1. **Add target**을 클릭하고 **Include by pattern**을 선택합니다.
+   1. `main`을 입력하고 **Add inclusion pattern** 버튼을 클릭합니다.
 
-   <img width="300" alt="screenshot of target branches" src="https://github.com/user-attachments/assets/217f205c-7a61-4ffa-a0a6-7e76ff8d7906"/>
+   <img width="300" alt="대상 브랜치 스크린샷" src="https://github.com/user-attachments/assets/217f205c-7a61-4ffa-a0a6-7e76ff8d7906"/>
 
-1. Under **Rules**, enable the following options:
+1. **Rules**에서 다음 옵션을 활성화합니다:
 
    - **Require a pull request before merging**: ☑️
    - **Require conversation resolution before merging**: ☑️
    - **Automatically request Copilot code review**: ☑️
 
-1. Scroll to the bottom and click the **Create** button.
+1. 하단으로 스크롤하여 **Create** 버튼을 클릭합니다.
 
-1. Return to the open pull request.
+1. 열려있는 Pull Request로 돌아갑니다.
 
-1. Notice that the merge button is now disabled.
+1. 병합 버튼이 비활성화된 것을 확인합니다.
 
-   <img width="300" alt="screenshot of disabled merge button" src="https://github.com/user-attachments/assets/28e4cb05-f09d-423d-8c77-8f0ec61c73ad"/>
+   <img width="300" alt="비활성화된 병합 버튼 스크린샷" src="https://github.com/user-attachments/assets/28e4cb05-f09d-423d-8c77-8f0ec61c73ad"/>
 
-1. Click **Resolve conversation** for all current and outdated feedback from Copilot. It is not necessary to implement anything.
+1. Copilot의 현재 및 오래된 피드백에 대해 **Resolve conversation**을 클릭합니다. 실제로 구현할 필요는 없습니다.
 
-1. Merge the pull request.
+1. Pull Request를 병합합니다.
 
-   > 🪧 **Note**: If the **Merge pull request** button doesn't activate, check for unresolved conversations in the outdated comments.
+   > 🪧 **참고**: **Merge pull request** 버튼이 활성화되지 않으면, 오래된 코멘트에서 해결되지 않은 대화를 확인하세요.
 
-1. With the pull request merged, wait a moment for Mona to check your work, provide feedback, and provide a final review. Nice work! You are all done! 🎉
+1. Pull Request가 병합되면 Mona가 작업을 확인하고, 피드백을 제공하며, 최종 리뷰를 게시합니다. 잘했습니다! 모두 완료했습니다! 🎉
 
-### ⌨️ Activity: (optional) Test automatic reviews
+### ⌨️ 활동: (선택사항) 자동 리뷰 테스트하기
 
-Not ready to finish yet? Are you concerned by the hard coded announcement banner? Us too!
+아직 끝낼 준비가 안 되셨나요? 하드코딩된 공지 배너가 걱정되시나요? 저희도요!
 
-So... let's fix it! 🧑‍🚀🚀
+그러면... 고쳐봅시다! 🧑‍🚀🚀
 
 > [!NOTE]
-> You don't need "fix" the new Announcement feature. If you just want to test automatic reviews, you can just make a quick small change and start a new pull request.
+> 새 공지 기능을 "수정"할 필요는 없습니다. 자동 리뷰를 테스트하고 싶다면 간단한 변경만 하고 새 Pull Request를 시작하면 됩니다.
 
-1. In VS Code, switch back to the `main` branch, pull the merged changes, and delete the `add-announcement-banner` branch.
+1. VS Code에서 `main` 브랜치로 돌아가고, 병합된 변경사항을 풀하고, `add-announcement-banner` 브랜치를 삭제합니다.
 
-1. Create a new branch from `main` with the following name.
+1. `main`에서 다음 이름으로 새 브랜치를 생성합니다.
 
    ```txt
    enable-editing-announcements
    ```
 
-1. Open the Copilot Chat panel and ensure it is in **Agent mode**. Use the following prompt to ask Copilot to upgrade our new Announcements feature.
+1. Copilot Chat 패널을 열고 **Agent 모드**인지 확인합니다. 다음 프롬프트를 사용하여 Copilot에 새 공지 기능 업그레이드를 요청합니다.
 
-   > 💡 **Tip**: The premium models (that use PRUs) are typically more robust and will require less, or no, followup prompts for refinement.
+   > 💡 **팁**: 프리미엄 모델(PRU 사용)은 일반적으로 더 강력하며 후속 프롬프트가 적거나 필요하지 않습니다.
 
    > ![Static Badge](https://img.shields.io/badge/-Prompt-text?style=social&logo=github%20copilot)
    >
@@ -97,26 +97,26 @@ So... let's fix it! 🧑‍🚀🚀
    > - Only signed in users have access to manage announcements.
    > - Announcements require an expiration date. Start date is optional.
    > - Add an example message to the database initialization.
-   > - Don't worry about unit testing.
+   > - Don\'t worry about unit testing.
    > - Make it pretty with a good UI/UX experience.
    > ```
 
-1. (optional) Run the application to test the changes and provide followup prompts to Copilot for further refinement.
+1. (선택사항) 애플리케이션을 실행하여 변경사항을 테스트하고 Copilot에 추가 프롬프트를 제공하여 더 다듬습니다.
 
-1. (optional) Before committing the changes, ask for a local review in VS Code.
+1. (선택사항) 변경사항을 커밋하기 전에 VS Code에서 로컬 리뷰를 요청합니다.
 
-1. Commit and push the changes.
+1. 변경사항을 커밋하고 푸시합니다.
 
-1. Create a new Pull Request with the following details.
+1. 다음 정보로 새 Pull Request를 생성합니다.
 
    - **compare:** `enable-editing-announcements`
    - **target:** `main`
    - **title:** `Enable Editing Announcements`
 
-1. Notice that Copilot was automatically added as a reviewer. Wait a moment for feedback.
+1. Copilot이 자동으로 리뷰어로 추가된 것을 확인합니다. 피드백을 기다립니다.
 
-1. (optional) Address any comments from Copilot.
+1. (선택사항) Copilot의 코멘트를 처리합니다.
 
-1. Merge the pull request.
+1. Pull Request를 병합합니다.
 
-1. Nice work! You are all done, again! 🎉
+1. 잘했습니다! 다시 한번 모두 완료했습니다! 🎉
