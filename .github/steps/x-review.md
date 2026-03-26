@@ -19,4 +19,4 @@ Mergington 고등학교 교외 활동 웹사이트를 위한 포괄적인 GitHub
 
 - [Skills: Copilot 코딩 에이전트로 팀 확장하기](https://github.com/skills-kr/expand-your-team-with-copilot)
 - [Skills: GitHub Copilot 경험 커스터마이징](https://github.com/skills-kr/customize-your-github-copilot-experience)
-- [Skills: Actions에서 AI 활용하기](https://github.com/skills/ai-in-actions)
+- [Skills: Actions에서 AI 활용하기](https://github.com/skills-kr/ai-in-actions)
